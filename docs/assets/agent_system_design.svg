@@ -1,0 +1,144 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#06152A"/>
+      <stop offset="0.55" stop-color="#0B1733"/>
+      <stop offset="1" stop-color="#1B0D3A"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(185 125) rotate(35) scale(310 210)">
+      <stop stop-color="#1EC8FF" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#1EC8FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 150) rotate(120) scale(360 260)">
+      <stop stop-color="#8B5CF6" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#59E3FF"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6EF0B5"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#FFB454"/>
+    </marker>
+    <style>
+      .title { font: 800 34px "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #F8FBFF; letter-spacing: 0.5px; }
+      .subtitle { font: 600 16px "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #9FC4E8; }
+      .label { font: 800 19px "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #F8FBFF; }
+      .body { font: 500 14px "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #B7CAE0; }
+      .small { font: 500 12px "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #8EA8C6; }
+      .tag { font: 700 12px "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #071429; }
+      .card { fill: rgba(11, 28, 59, 0.82); stroke-width: 1.4; filter: url(#shadow); }
+      .thin { stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: url(#softGlow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" rx="34" fill="url(#bg)"/>
+  <rect width="1200" height="720" rx="34" fill="url(#glowBlue)"/>
+  <rect width="1200" height="720" rx="34" fill="url(#glowPurple)"/>
+  <path d="M738 -50C671 74 664 216 744 326C816 426 822 548 752 742H1200V-50H738Z" fill="#2A1B61" opacity="0.35"/>
+  <path d="M-15 143C65 -7 253 12 340 111C401 181 397 290 320 348C222 422 86 373 -15 300V143Z" fill="#053B55" opacity="0.55"/>
+
+  <text x="64" y="70" class="title">视频生成 Agent Runtime</text>
+  <text x="64" y="100" class="subtitle">Planning → Generation → Evaluation → Decision → Recovery 的闭环合成数据链路</text>
+  <rect x="922" y="50" width="210" height="36" rx="18" fill="#5EEAD4"/>
+  <text x="956" y="73" class="tag">Batch Case Parallelism</text>
+
+  <rect x="64" y="142" width="235" height="96" rx="18" class="card" stroke="#2F80ED"/>
+  <rect x="83" y="164" width="50" height="50" rx="13" fill="#0E5A8A" opacity="0.82"/>
+  <text x="152" y="174" class="label">业务输入</text>
+  <text x="152" y="199" class="body">首帧图像 / 任务指令</text>
+  <text x="152" y="220" class="small">批量 Case 进入队列，单 Case 内部串行</text>
+
+  <rect x="64" y="272" width="235" height="96" rx="18" class="card" stroke="#7C5CFF"/>
+  <rect x="83" y="294" width="50" height="50" rx="13" fill="#4435A0" opacity="0.82"/>
+  <text x="152" y="304" class="label">Prompt 资产</text>
+  <text x="152" y="329" class="body">外置模板 / 场景变量</text>
+  <text x="152" y="350" class="small">Planning、Refine、Evaluate、Repair 可替换</text>
+
+  <rect x="64" y="446" width="235" height="118" rx="18" class="card" stroke="#F2A600"/>
+  <text x="90" y="480" class="label">生产质量闭环</text>
+  <text x="90" y="509" class="body">1. 八维度自动评估</text>
+  <text x="90" y="532" class="body">2. VLM 给出修复建议</text>
+  <text x="90" y="555" class="body">3. 失败后按预算恢复</text>
+
+  <rect x="350" y="166" width="190" height="100" rx="18" class="card" stroke="#48A5FF"/>
+  <text x="378" y="202" class="label">Planning</text>
+  <text x="378" y="228" class="body">SeedPro 任务理解</text>
+  <text x="378" y="249" class="small">物体 / 机械臂 / 子任务序列</text>
+
+  <rect x="592" y="166" width="210" height="100" rx="18" class="card" stroke="#38D5FF"/>
+  <text x="620" y="202" class="label">Agentic Workflow</text>
+  <text x="620" y="228" class="body">状态推进、动作调度</text>
+  <text x="620" y="249" class="small">Checkpoint / Action History / Budget</text>
+
+  <rect x="852" y="166" width="198" height="100" rx="18" class="card" stroke="#A78BFA"/>
+  <text x="880" y="202" class="label">Tool Registry</text>
+  <text x="880" y="228" class="body">Planner / Generator</text>
+  <text x="880" y="249" class="small">Validate / Retry / Replan / Stitch</text>
+
+  <rect x="348" y="330" width="240" height="108" rx="18" class="card" stroke="#8B5CF6"/>
+  <text x="376" y="365" class="label">Generation</text>
+  <text x="376" y="391" class="body">Seedance 逐段视频生成</text>
+  <text x="376" y="412" class="small">Prompt Refine + 上一段尾帧续接</text>
+
+  <rect x="628" y="330" width="240" height="108" rx="18" class="card" stroke="#F2994A"/>
+  <text x="656" y="365" class="label">VLM Evaluation</text>
+  <text x="656" y="391" class="body">完整视频质量门控</text>
+  <text x="656" y="412" class="small">8 维评分 / issues / suggested_action</text>
+
+  <rect x="348" y="494" width="520" height="112" rx="20" class="card" stroke="#22C55E"/>
+  <text x="376" y="530" class="label">Decision Engine：确定性门控 + 动态恢复</text>
+  <text x="376" y="558" class="body">通过：Continue → Stitch；失败：优先执行 VLM 建议动作</text>
+  <rect x="376" y="574" width="120" height="28" rx="14" fill="#0E7490" opacity="0.76" stroke="#22D3EE"/>
+  <text x="403" y="593" class="small" fill="#DFFBFF">RetryPrompt</text>
+  <rect x="512" y="574" width="110" height="28" rx="14" fill="#4C1D95" opacity="0.76" stroke="#A78BFA"/>
+  <text x="540" y="593" class="small" fill="#F2EAFF">RetryVideo</text>
+  <rect x="638" y="574" width="116" height="28" rx="14" fill="#14532D" opacity="0.76" stroke="#6EF0B5"/>
+  <text x="672" y="593" class="small" fill="#E6FFF4">Replan</text>
+  <rect x="770" y="574" width="70" height="28" rx="14" fill="#7F1D1D" opacity="0.76" stroke="#FB7185"/>
+  <text x="793" y="593" class="small" fill="#FFE7EC">Abort</text>
+
+  <rect x="908" y="330" width="202" height="276" rx="20" class="card" stroke="#14B8A6"/>
+  <text x="938" y="366" class="label">业务输出</text>
+  <text x="938" y="394" class="body">Final Video</text>
+  <text x="938" y="417" class="body">state.json</text>
+  <text x="938" y="440" class="body">checkpoints</text>
+  <text x="938" y="463" class="body">evaluation reports</text>
+  <path d="M938 496H1080" stroke="#2DD4BF" stroke-opacity="0.45"/>
+  <text x="938" y="528" class="body">可复现、可审计、可断点续跑</text>
+  <text x="938" y="552" class="small">每一步动作、分数、恢复原因都落盘</text>
+
+  <rect x="148" y="622" width="760" height="44" rx="22" fill="#0A2A44" stroke="#236A9B"/>
+  <text x="178" y="650" class="small">API Resource Manager：Session 连接池 / Semaphore 并发控制 / RPM 限流 / 429 指数退避 / Windows 指标写入保护</text>
+
+  <rect x="934" y="622" width="198" height="44" rx="22" fill="#23164A" stroke="#8B5CF6"/>
+  <text x="966" y="650" class="small">Dashboard 实时观测</text>
+
+  <path d="M299 190C322 190 326 216 350 216" class="thin" stroke="#59E3FF" marker-end="url(#arrowCyan)"/>
+  <path d="M299 320C322 320 326 240 350 232" class="thin" stroke="#59E3FF" marker-end="url(#arrowCyan)"/>
+  <path d="M540 216H592" class="thin" stroke="#59E3FF" marker-end="url(#arrowCyan)"/>
+  <path d="M802 216H852" class="thin" stroke="#59E3FF" marker-end="url(#arrowCyan)"/>
+  <path d="M698 266C698 292 542 300 488 330" class="thin" stroke="#59E3FF" marker-end="url(#arrowCyan)"/>
+  <path d="M588 384H628" class="thin" stroke="#FFB454" marker-end="url(#arrowOrange)"/>
+  <path d="M748 438V494" class="thin" stroke="#FFB454" marker-end="url(#arrowOrange)"/>
+  <path d="M868 550H908" class="thin" stroke="#6EF0B5" marker-end="url(#arrowGreen)"/>
+  <path d="M468 494C430 468 425 454 454 438" class="thin" stroke="#6EF0B5" marker-end="url(#arrowGreen)"/>
+  <path d="M588 438C560 470 514 474 468 494" class="thin" stroke="#6EF0B5" marker-end="url(#arrowGreen)"/>
+  <path d="M299 505C326 505 326 552 348 552" class="thin" stroke="#6EF0B5" marker-end="url(#arrowGreen)"/>
+
+  <path d="M528 622C528 600 560 606 596 606" stroke="#6EF0B5" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.7"/>
+  <path d="M1032 622C1024 596 1015 610 1008 606" stroke="#8B5CF6" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.72"/>
+  <text x="64" y="692" class="small">README 架构总览：从批量输入到闭环恢复，再到资源保护与可观测交付</text>
+</svg>

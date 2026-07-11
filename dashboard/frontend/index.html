@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent 运行可视化看板</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="logo">▣ Agent Dashboard</span>
+      <span class="subtitle">首帧图 → 规划 → 迭代循环 → 拼接 → 输出</span>
+    </div>
+    <div class="topbar-right">
+      <label class="root-picker">
+        观测根
+        <select id="root-select"></select>
+      </label>
+      <span id="poll-indicator" class="poll-indicator" title="轮询状态">●</span>
+    </div>
+  </header>
+
+  <section id="runtime-strip" class="runtime-strip hidden">
+    <div class="runtime-strip-head">
+      <div class="runtime-strip-title">
+        <span class="runtime-title">全局资源监控</span>
+        <span id="runtime-updated-at" class="muted"></span>
+      </div>
+      <button id="runtime-toggle" class="runtime-toggle" type="button">展开详情</button>
+    </div>
+    <div id="runtime-summary" class="runtime-summary"></div>
+    <div id="runtime-detail" class="runtime-detail hidden"></div>
+  </section>
+
+  <main class="layout">
+    <!-- 左栏：输入图片 + 运行状态 -->
+    <aside class="col col-left">
+      <div class="col-head">
+        <h2>输入任务</h2>
+        <span id="images-count" class="muted"></span>
+      </div>
+      <div id="image-list" class="image-list"></div>
+      <div class="pager" id="image-pager"></div>
+    </aside>
+
+    <!-- 中栏：决策树（泳道 + attempt 时间线） -->
+    <section class="col col-mid">
+      <div id="status-bar" class="status-bar hidden"></div>
+      <div id="lane-flow" class="lane-flow"></div>
+      <div id="lane-timeline" class="lane-timeline">
+        <div class="empty-hint">从左侧选择一个任务查看其决策树</div>
+      </div>
+    </section>
+
+    <!-- 右栏：节点详情 -->
+    <aside class="col col-right">
+      <div class="col-head">
+        <h2>节点详情</h2>
+      </div>
+      <div id="node-detail" class="node-detail">
+        <div class="empty-hint">点击中间的节点查看详情</div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

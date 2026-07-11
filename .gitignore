@@ -1,0 +1,63 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Local IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local assistant/tool state
+.agents/
+
+# Local planning notes
+PLAN.md
+
+# Local private config files
+config/local.yaml
+config/local.yml
+config/private.yaml
+config/private.yml
+
+# Logs
+logs/*
+!logs/.gitkeep
+*.log
+
+# Runtime data, inputs, cache, and generated outputs
+data/
+
+# Local databases and model artifacts
+*.sqlite
+*.sqlite3
+*.db
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# Frontend / build artifacts
+node_modules/
+dist/
+build/
+.cache/
+
+# Temporary or scratch files
+*.tmp
+*.bak
+/.json

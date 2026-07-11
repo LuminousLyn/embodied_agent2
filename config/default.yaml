@@ -1,0 +1,100 @@
+project:
+  name: agent_video_upgrade
+  dry_run: true
+  random_seed: 42
+  default_instruction: "根据输入首帧图识别场景中的物体与机械臂状态，规划可逐段生成的视频子任务，并逐段生成、续帧和拼接完整视频。"
+
+paths:
+  input_dir: data/input
+  output_dir: data/output
+  temp_dir: data/temp
+  log_dir: logs
+  prompt_dir: prompts
+
+models:
+  seed_pro:
+    api_key_env: SEED_PRO_API_KEY
+    api_base: https://your-seed-pro-api-base.example.com/v1/chat/completions
+    model: your-seed-pro-endpoint-id
+    timeout_seconds: 120
+    max_retries: 5
+    retry_base_delay_seconds: 2
+    temperature: 0.4
+    max_tokens: 4096
+  seedance:
+    api_key_env: SEEDANCE_API_KEY
+    submit_url: https://your-seedance-api-base.example.com/v1/contents/generations/tasks
+    query_url: https://your-seedance-api-base.example.com/v1/contents/generations/tasks
+    model: your-seedance-endpoint-id
+    timeout_seconds: 120
+    max_retries: 3
+    retry_base_delay_seconds: 5
+    poll_interval_seconds: 5
+    max_poll_attempts: 120
+
+video:
+  default_duration_seconds: 5
+  min_duration_seconds: 4
+  max_duration_seconds: 10
+  ratio: "16:9"
+  resolution: "720p"
+  image_role: "first_frame"
+  fps: 24
+  generate_audio: false
+  return_last_frame: true
+  ffmpeg_path: ffmpeg
+  ffprobe_path: ffprobe
+
+agent:
+  max_subtasks: 8
+  max_attempts_per_subtask: 3
+  max_agent_steps: 100
+  max_video_retries: 3
+  max_prompt_repairs: 3
+  max_replans: 1
+  evaluation_video_fps: 1.0
+  evaluation_thresholds:
+    default: 0.6
+    action_score: 0.70
+    object_score: 0.70
+    camera_score: 0.65
+    motion_score: 0.65
+    consistency_score: 0.70
+    tail_score: 0.70
+    robot_score: 0.70
+    hallucination_free_score: 0.70
+  enable_visual_evaluation: true
+  enable_prompt_repair: true
+  stop_on_validation_failure: true
+  resume: true
+
+prompts:
+  planning: planning_prompt.txt
+  refine: refine_prompt.txt
+  evaluate_frame: evaluate_frame_prompt.txt
+  repair: repair_prompt.txt
+
+concurrency:
+  max_cases: 1
+  runtime_metrics_file: data/output/_runtime/runtime_metrics.json
+  session:
+    pool_connections: 20
+    pool_maxsize: 40
+    pool_block: true
+  retry:
+    base_delay_seconds: 2
+    max_delay_seconds: 60
+    jitter_seconds: 0.5
+  resources:
+    seed_pro_chat:
+      max_inflight: 5
+      requests_per_minute: 60
+    seedance_submit:
+      max_inflight: 3
+      requests_per_minute: 20
+    seedance_poll:
+      max_inflight: 4
+      requests_per_minute: 120
+    video_download:
+      max_inflight: 5
+      requests_per_minute: 60

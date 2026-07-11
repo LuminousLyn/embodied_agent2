@@ -1,0 +1,29 @@
+# Dashboard 可视化服务配置
+# 业务代码只读取本文件，不在代码中硬编码任何路径 / 端口 / 阈值。
+
+server:
+  host: 127.0.0.1
+  port: 8770
+
+polling:
+  # 前端对“正在运行”的任务的高频轮询间隔（秒）
+  active_interval_seconds: 3
+  # 任务结束（done/aborted/failed）后降低轮询频率（秒）
+  idle_interval_seconds: 15
+
+observe:
+  # 观测根的父目录，相对 project_root 解析
+  data_dir: data
+  # 哪些 data_dir 下的子目录算作“观测根”（自动发现，不写死具体清单）
+  include_globs:
+    - "output"
+    - "output_test*"
+  # 一个子目录被判定为 run 的标志文件
+  state_filename: state.json
+
+# 复用主项目配置：阈值 / 预算 / paths.input_dir 等全部从这里读取
+project_config: config/default.yaml
+
+frontend:
+  # 左侧图片列表分页大小
+  images_page_size: 24
